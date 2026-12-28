@@ -1,0 +1,27 @@
+[package]
+name = "sat"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+bench = false
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+anyhow = "1.0.72"
+cnf-parser = "0.1.1"
+env_logger = "0.10.0"
+log = "0.4.20"
+thiserror = "1.0.44"
+
+[dev-dependencies]
+pprof = { version = "0.12", features = ["flamegraph"] }
+criterion = "0.5.1"
+
+[[bench]]
+name = "naive"
+harness = false
+
+[profile.release]
+debug = true
